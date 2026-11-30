@@ -6,13 +6,17 @@ Live Production Deployment: [https://ofppt-messanger.vercel.app](https://ofppt-m
 
 ## Project Overview
 
-Messenger is an interactive 3D WebGL spherical-world exploration and delivery adventure. The project was recorded directly from interactive sessions using a browser named **Gravity browser** and re-created using **Google AI Studio (Gemini 4 Hydrogen)**.
+Messenger is an interactive 3D WebGL spherical-world exploration and delivery adventure. The project was recorded directly from [https://messenger.abeto.co/](https://messenger.abeto.co/) using **Gravity browser** and re-created using **Google AI Studio (Gemini 4 Hydrogen)**.
 
-The initial baseline was established from session recordings into pure, executable code in approximately 10 minutes. An additional 30 minutes was dedicated to engineering and integrating custom vehicle systems, including complete bicycle drivetrain kinematics, aerodynamic hang glider flight dynamics, interactive ocean watercraft, and an unblocked flyable saucer.
+This is the old project when it was first built at Google AI Studio: [https://ofppt-messanger.ai.studio/](https://ofppt-messanger.ai.studio/). It took the AI approximately 10 minutes to re-create it from the recorded data into pure code, and approximately 30 minutes to add new features including the bicycle and hang glider mechanics.
 
-Original AI Studio Project: [https://ofppt-messanger.ai.studio/](https://ofppt-messanger.ai.studio/)
+The latest updated deployment is hosted at [https://ofppt-messanger.vercel.app](https://ofppt-messanger.vercel.app).
 
-Latest Updated Deployment: [https://ofppt-messanger.vercel.app](https://ofppt-messanger.vercel.app)
+---
+
+## Original Game & Artwork Attribution
+
+Messenger at [messenger.abeto.co](https://messenger.abeto.co/) was created by Vicente Lucendo and Michael Sungaila, the two developers behind the small studio Abeto; composer Kevin Colombin made the music. It is a free, browser-based multiplayer 3D game in which you play a courier delivering letters and parcels on a tiny planet.
 
 ---
 
