@@ -1,6 +1,6 @@
 # Messenger 3D WebGL Island Adventure
 
-Live Production Deployment: [https://offpt-messanger.vercel.app](https://offpt-messanger.vercel.app)
+Live Production Deployment: [https://ofppt-messanger.vercel.app](https://ofppt-messanger.vercel.app)
 
 ---
 
@@ -12,7 +12,7 @@ The initial baseline was established from session recordings into pure, executab
 
 Original AI Studio Project: [https://ofppt-messanger.ai.studio/](https://ofppt-messanger.ai.studio/)
 
-Latest Updated Deployment: [https://offpt-messanger.vercel.app](https://offpt-messanger.vercel.app)
+Latest Updated Deployment: [https://ofppt-messanger.vercel.app](https://ofppt-messanger.vercel.app)
 
 ---
 
