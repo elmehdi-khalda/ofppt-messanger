@@ -1,0 +1,669 @@
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --default-font: sans-serif;
+}
+
+html,
+html body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #fff;
+  touch-action: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html body .click {
+  cursor: pointer;
+}
+
+html body #app {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Force landscape layout on phones held in portrait */
+html.phone-forced-landscape body #app {
+  position: fixed;
+  top: 0;
+  left: var(--app-vw, 100vw);
+  width: var(--app-vh, 100vh);
+  height: var(--app-vw, 100vw);
+  transform: rotate(90deg);
+  transform-origin: 0 0;
+}
+
+html.is-phone-mode #messenger-controls-hud {
+  display: none !important;
+}
+
+/* Mobile left-side virtual joystick matching Messenger hand-drawn button style */
+#messenger-mobile-joystick {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  width: 132px;
+  height: 132px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.75);
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.2s;
+}
+
+#messenger-mobile-joystick.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.m-joy-base {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.m-joy-base > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.m-joy-knob {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  left: 50%;
+  top: 50%;
+  margin-left: -26px;
+  margin-top: -26px;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#messenger-mobile-joystick.is-active .m-joy-knob {
+  transition: none;
+}
+
+#messenger-mobile-joystick.is-active .m-joy-arrow {
+  stroke: #66bde6;
+}
+
+.m-joy-knob > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Menu screen language toggle button (Arabic only) matching Messenger hand-drawn UI */
+#messenger-lang-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 46;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  background: #f8f8f8;
+  color: #455762;
+  border: 2.5px solid #455762;
+  border-radius: 7px;
+  box-shadow: 4px 4px 0 #647a87;
+  font-family: "Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.92);
+  transition:
+    opacity 0.22s steps(3, end),
+    transform 0.22s steps(3, end),
+    box-shadow 0.12s ease,
+    background-color 0.12s ease,
+    visibility 0.22s;
+}
+
+#messenger-lang-btn,
+#messenger-lang-btn * {
+  cursor: pointer !important;
+}
+
+#messenger-lang-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+#messenger-lang-btn:hover {
+  background: #ffffff;
+  transform: translate(-1px, -1px) scale(1.02);
+  box-shadow: 5px 5px 0 #647a87;
+}
+
+#messenger-lang-btn:active {
+  transform: translate(2px, 2px) scale(0.96);
+  box-shadow: 2px 2px 0 #647a87;
+}
+
+#messenger-lang-btn > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Bottom-left site attribution credit (main menu screen only) */
+#messenger-credit {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  z-index: 38;
+  max-width: min(580px, calc(100% - 40px));
+  padding: 6px 12px;
+  background: rgba(248, 248, 248, 0.92);
+  color: #455762;
+  border: 2px solid #455762;
+  border-radius: 6px;
+  box-shadow: 3.5px 3.5px 0 #647a87;
+  font-family: "Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.96);
+  transition:
+    opacity 0.22s steps(3, end),
+    transform 0.22s steps(3, end),
+    visibility 0.22s;
+}
+
+#messenger-credit.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+html.is-arabic #messenger-credit {
+  direction: rtl;
+  text-align: right;
+}
+
+html.is-phone-mode #messenger-lang-btn {
+  top: 14px;
+  right: 16px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+
+html.is-phone-mode #messenger-credit {
+  left: 14px;
+  bottom: 12px;
+  font-size: 11px;
+  padding: 5px 10px;
+  max-width: calc(100% - 28px);
+}
+
+/* Hide cursor completely while actively playing */
+html.playing-cursor-hidden,
+html.playing-cursor-hidden body,
+html.playing-cursor-hidden #app,
+html.playing-cursor-hidden #webgl,
+html.playing-cursor-hidden #global-ui,
+html.playing-cursor-hidden #global-ui *,
+html.playing-cursor-hidden .side-button {
+  cursor: none !important;
+}
+
+/* Floating vehicle / glider prompt & controls card matching Messenger hand-drawn UI */
+#messenger-vehicle-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(8px) scale(0.94);
+  z-index: 44;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 15px;
+  max-width: min(560px, calc(100% - 48px));
+  background: #f8f8f8;
+  color: #455762;
+  border: 2.5px solid #455762;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #647a87;
+  font-family: "Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.18s steps(3, end),
+    transform 0.18s steps(3, end),
+    visibility 0.18s;
+}
+
+#messenger-vehicle-hud.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+html.is-arabic #messenger-vehicle-hud {
+  direction: rtl;
+}
+
+.m-vhud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-vhud-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px 7px;
+  background: #ffe01b;
+  color: #455762;
+  border: 2px solid #455762;
+  border-radius: 5px;
+  box-shadow: 2px 2px 0 #647a87;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+/* Mobile right-side action buttons (Jump / Glider / Up / Down / Interact) */
+#messenger-mobile-actions {
+  position: absolute;
+  right: 22px;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+#messenger-mobile-actions.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.m-mob-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.m-mob-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 58px;
+  height: 58px;
+  padding: 0 12px;
+  background: #f8f8f8;
+  color: #455762;
+  border: 2.5px solid #455762;
+  border-radius: 50%;
+  box-shadow: 3.5px 3.5px 0 #647a87;
+  font-family: "Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.m-mob-btn.is-pill {
+  border-radius: 10px;
+  height: 48px;
+  min-width: 72px;
+  background: #ffe01b;
+}
+
+.m-mob-btn.is-shown {
+  display: inline-flex;
+}
+
+.m-mob-btn:active,
+.m-mob-btn.is-pressed {
+  transform: translate(2px, 2px) scale(0.93);
+  box-shadow: 1.5px 1.5px 0 #647a87;
+}
+
+.m-mob-btn > svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+html.is-phone-mode #messenger-vehicle-hud {
+  bottom: 14px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Right-side W A S D + Mouse control guide matching Messenger hand-drawn button style */
+#messenger-controls-hud {
+  position: fixed;
+  right: 50px;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+#messenger-controls-hud.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.m-hud-wasd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.m-hud-key {
+  width: 54px;
+  height: 54px;
+  display: block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.m-hud-mouse {
+  width: 68px;
+  height: 68px;
+  display: block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.m-hud-key svg,
+.m-hud-mouse svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Stepped stop-motion pop-in matching Messenger's shader animations */
+#messenger-controls-hud.is-visible .m-hud-key[data-step="1"] {
+  animation: m-hud-pop-in 0.34s steps(3, end) 0.04s forwards;
+}
+#messenger-controls-hud.is-visible .m-hud-key[data-step="2"] {
+  animation: m-hud-pop-in 0.34s steps(3, end) 0.1s forwards;
+}
+#messenger-controls-hud.is-visible .m-hud-key[data-step="3"] {
+  animation: m-hud-pop-in 0.34s steps(3, end) 0.16s forwards;
+}
+#messenger-controls-hud.is-visible .m-hud-key[data-step="4"] {
+  animation: m-hud-pop-in 0.34s steps(3, end) 0.22s forwards;
+}
+#messenger-controls-hud.is-visible .m-hud-mouse {
+  animation: m-hud-pop-in 0.36s steps(3, end) 0.3s forwards;
+}
+
+/* Tactile press state matching sideButtons touch scaleHover = 0.925 */
+.m-hud-key.is-pressed {
+  transform: scale(0.925) translate(2px, 2px) !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* Stepped pop-out when player starts moving */
+#messenger-controls-hud.is-hiding .m-hud-key,
+#messenger-controls-hud.is-hiding .m-hud-mouse {
+  animation: m-hud-pop-out 0.26s steps(3, end) forwards !important;
+}
+
+@keyframes m-hud-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.15) rotate(-2deg);
+  }
+  33% {
+    opacity: 1;
+    transform: scale(0.55) rotate(1.5deg);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(1.06) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes m-hud-pop-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(0.62) rotate(2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@media (max-width: 1600px), (max-height: 800px) {
+  #messenger-controls-hud {
+    right: 30px;
+    gap: 12px;
+  }
+  .m-hud-key {
+    width: 48px;
+    height: 48px;
+  }
+  .m-hud-mouse {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Keep clear of bottom-right stacked side buttons on short viewports */
+@media (max-height: 740px) {
+  #messenger-controls-hud {
+    right: 118px;
+    top: 50%;
+  }
+}
+
+@media (max-width: 640px), (max-height: 640px) {
+  #messenger-controls-hud {
+    right: 84px;
+    gap: 8px;
+  }
+  .m-hud-key {
+    width: 40px;
+    height: 40px;
+  }
+  .m-hud-mouse {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+
+body .tp-dfwv {
+  max-height: calc(100vh - 16px);
+}
+
+body .tp-dfwv::-webkit-scrollbar {
+  width: 5px;
+}
+
+body .tp-dfwv::-webkit-scrollbar-track {
+  background-color: #4c4f53;
+}
+
+body .tp-dfwv::-webkit-scrollbar-thumb {
+  background-color: #777c81;
+}
+
+#loader.svelte-7zu2uc {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  pointer-events: none;
+}
+#loader.svelte-7zu2uc .spinner:where(.svelte-7zu2uc) {
+  opacity: 0;
+  will-change: opacity;
+}
+#loader.svelte-7zu2uc svg:where(.svelte-7zu2uc) {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+#loader.svelte-7zu2uc svg:where(.svelte-7zu2uc) path:where(.svelte-7zu2uc) {
+  fill: none;
+  stroke: #222;
+  stroke-width: 2px;
+}
+#frame0.svelte-7zu2uc {
+  visibility: hidden;
+  animation: 1s svelte-7zu2uc-sequence infinite;
+  animation-delay: 0s;
+}
+#frame1.svelte-7zu2uc {
+  visibility: hidden;
+  animation: 1s svelte-7zu2uc-sequence infinite;
+  animation-delay: 0.125s;
+}
+#frame2.svelte-7zu2uc {
+  visibility: hidden;
+  animation: 1s svelte-7zu2uc-sequence infinite;
+  animation-delay: 0.25s;
+}
+#frame3.svelte-7zu2uc {
+  visibility: hidden;
+  animation: 1s svelte-7zu2uc-sequence infinite;
+  animation-delay: 0.375s;
+}
+#frame4.svelte-7zu2uc {
+  visibility: hidden;
+  animation: 1s svelte-7zu2uc-sequence infinite;
+  animation-delay: 0.5s;
+}
+#frame5.svelte-7zu2uc {
+  visibility: hidden;
+  animation: 1s svelte-7zu2uc-sequence infinite;
+  animation-delay: 0.625s;
+}
+#frame6.svelte-7zu2uc {
+  visibility: hidden;
+  animation: 1s svelte-7zu2uc-sequence infinite;
+  animation-delay: 0.75s;
+}
+#frame7.svelte-7zu2uc {
+  visibility: hidden;
+  animation: 1s svelte-7zu2uc-sequence infinite;
+  animation-delay: 0.875s;
+}
+@keyframes svelte-7zu2uc-sequence {
+  0% {
+    visibility: visible;
+  }
+  12.5% {
+    visibility: hidden;
+  }
+  to {
+    visibility: hidden;
+  }
+}

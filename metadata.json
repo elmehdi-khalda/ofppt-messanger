@@ -1,0 +1,6 @@
+{
+  "name": "Blank Canvas",
+  "description": "An empty white screen website.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
